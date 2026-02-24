@@ -1,0 +1,43 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Buscar — Mi Blog{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">Buscar Posts</h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get">
+                    <div class="input-group">
+                        {{ form.query }}
+                        <button type="submit" class="btn btn-primary">Buscar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if resultados is not None %}
+            <h2 class="h5 mb-3">Resultados ({{ resultados|length }})</h2>
+
+            {% if resultados %}
+                {% for post in resultados %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h3 class="card-title h5">{{ post.titulo }}</h3>
+                            <p class="text-muted mb-2">
+                                Por <strong>{{ post.autor }}</strong> en <span class="badge bg-secondary">{{ post.categoria }}</span>
+                                — {{ post.fecha_publicacion|date:"d/m/Y H:i" }}
+                            </p>
+                            <p class="card-text">{{ post.contenido|truncatewords:30 }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-warning">No se encontraron posts con ese término.</div>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

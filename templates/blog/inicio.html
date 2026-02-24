@@ -1,0 +1,30 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Inicio — Mi Blog{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">Últimos Posts</h1>
+
+        {% if posts %}
+            {% for post in posts %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="card-title h4">{{ post.titulo }}</h2>
+                        <p class="text-muted mb-2">
+                            Por <strong>{{ post.autor }}</strong> en <span class="badge bg-secondary">{{ post.categoria }}</span>
+                            — {{ post.fecha_publicacion|date:"d/m/Y H:i" }}
+                        </p>
+                        <p class="card-text">{{ post.contenido|truncatewords:50 }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                No hay posts todavía. <a href="{% url 'crear_post' %}">Creá el primero</a>.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
